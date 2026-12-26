@@ -18,6 +18,14 @@ Upload a PDF, ask questions about its content, and get answers based on the info
 - **Duplicate Handling:** Identifies documents using SHA-256 hashing.
 - **Local Processing:** Documents and the language model are processed locally.
 
+## Screenshots
+
+### Home Screen
+![Home Screen](screenshots/home.png)
+
+### Question Answering
+![Answer Screen](screenshots/answer.png)
+
 ## Tech Stack
 
 | Technology | Purpose |
