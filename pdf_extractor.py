@@ -12,13 +12,12 @@ import pytesseract
 from pdf2image import convert_from_bytes
 from pypdf import PdfReader
 
-# Keep this path consistent with app.py. Do not use a second ./chroma_db folder.
+
 APP_DIR = Path(__file__).resolve().parent
 CHROMA_DIR = APP_DIR / "data" / "chroma"
 COLLECTION_NAME = "pdf_chunks"
 
-# These defaults match the paths confirmed on this Windows computer.
-# Environment variables can override them on another computer.
+
 TESSERACT_EXE = os.getenv(
     "TESSERACT_EXE",
     r"C:\Program Files\Tesseract-OCR\tesseract.exe",
@@ -134,7 +133,7 @@ def extract_pdf_pages(pdf_bytes: bytes) -> tuple[list[dict[str, Any]], list[int]
 
                 ocr_pages.append(page_number)
 
-                # Keep whichever extraction produced more usable text.
+                
                 if len(ocr_text) > len(pages[page_number - 1]["text"]):
                     pages[page_number - 1]["text"] = ocr_text
                     pages[page_number - 1]["method"] = "ocr"
@@ -151,7 +150,7 @@ def extract_pdf_pages(pdf_bytes: bytes) -> tuple[list[dict[str, Any]], list[int]
                     f"Details: {exc}"
                 ) from exc
 
-    # Pages with sufficient selectable text never need OCR.
+    
     for page in pages:
         if not page["method"] and page["text"]:
             page["method"] = "text"
