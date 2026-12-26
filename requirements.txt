@@ -1,0 +1,9 @@
+chromadb>=1.0,<2.0
+pypdf>=5.0,<7.0
+streamlit>=1.40,<2.0
+chromadb
+streamlit
+pypdf
+pytesseract
+pdf2image
+Pillow
